@@ -1,0 +1,107 @@
+/* VOICE   work: a newspaper graphics desk covering one contest, dense and exact
+   IDEA    the paper's markets page for SN34: a standings table, the seat holder, the money
+   PICTURE every run of the current pack drawn as cost against quality, the champion marked
+   COLOUR  pale pink newsprint ground, near-black ink, teal for navigation, claret for the seat holder;
+           chat / math / agentic keep blue / orange / aqua everywhere
+   TYPE    Libre Franklin 800 for headlines and figures, Libre Franklin for text
+   LAYOUT  title row with the snapshot time, a wrapping section nav, finding + figures, then the main
+           chart with the seat panel beside it; one column under 760px */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff1ec,#1c1512);--panel:light-dark(#ffe3dc,#271d19);--ink:light-dark(#1a1817,#f3ebe7);
+  --ink2:light-dark(#5f5550,#b3a79f);--rule:light-dark(#ead2ca,#3a2e28);--axis:light-dark(#c9b2aa,#5a4a42);
+  --teal:light-dark(#0d7680,#4fb3bd);--claret:light-dark(#990f3d,#ef6a8f);
+  --c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);
+  --pos:light-dark(#257de0,#338ced);--neg:light-dark(#ec4647,#eb6263);
+  --good:light-dark(#006c10,#53c556);--bad:light-dark(#b3261e,#ff8a80);--dot:light-dark(#7a6c66,#a2958e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:2px}
+.boot{padding:40px max(5vw,16px);color:var(--ink2)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{border-bottom:3px solid var(--ink);padding-top:22px}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.mast h1{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;margin:0}
+.mast p{margin:0;color:var(--ink2);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:2px 4px;margin:12px 0 0;padding:0}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-3px}
+.nav a:hover{background:var(--panel)}
+.nav a[aria-current=page]{border-bottom-color:var(--teal);color:var(--teal)}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main.wrap{padding-top:32px;padding-bottom:56px}
+h2.find{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.lede{color:var(--ink2);margin:0 0 22px;max-width:70ch}
+h3{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0 28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:28px}
+.fg{padding:12px 0}
+.fg b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.fg span{display:block;font-size:13px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sec{margin-top:36px}
+.panel{background:var(--panel);padding:16px 18px}
+.fig{position:relative;height:380px}
+.fig.short{height:260px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Libre Franklin",system-ui,sans-serif;fill:var(--ink2)}
+svg text.lab{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;font-size:13px;line-height:1.35;max-width:240px;z-index:3;white-space:normal}
+.tip b{font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);margin:6px 0 8px;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.sw.sq{border-radius:2px}
+.sw.ring{background:transparent;border:2px solid var(--dot)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:600;color:var(--ink2);text-align:left;border-bottom:1px solid var(--ink);padding:6px 8px;white-space:nowrap;vertical-align:bottom}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center;min-height:28px}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--panel)}
+tr.hl td{background:color-mix(in srgb,var(--claret) 9%,transparent)}
+.mono{font-variant-numeric:tabular-nums}
+.hk{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.tag.win{color:var(--claret)}
+.tag.ok{color:var(--good)}
+.tag.bad{color:var(--bad)}
+.tag.dim{color:var(--ink2)}
+.tag.wrap{white-space:normal}
+.tag.ours{color:var(--teal);margin-left:6px;font-size:11px;padding:0 5px}
+.why{font-size:13px;color:var(--ink2);margin-top:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 14px;border:1px solid var(--axis);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search],input[type=number],select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--axis);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(7em,10em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--rule);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c1);border-radius:0 4px 4px 0}
+.seg{display:flex;height:28px;gap:2px}
+.seg i{display:block;height:100%}
+.dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}
+.dl dt{color:var(--ink2)}
+.dl dd{margin:0}
+.note{font-size:13px;color:var(--ink2);margin-top:10px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 7.5em;gap:8px;align-items:center;font-size:14px}
+.inp input{width:100%}
+.dots{position:relative;height:30px}
+.dots .trk{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--axis)}
+.dots .rng{position:absolute;top:10px;height:9px;background:var(--rule)}
+.dots .mk{position:absolute;top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--bg)}
+.dots .mk.me{background:var(--ink)}
+.dots .mk.ch{background:var(--claret);border-radius:2px;transform:rotate(45deg)}
+.dots .mk.md{background:transparent;border:0;width:2px;height:16px;margin-left:-1px;top:7px;border-radius:0;background:var(--ink2)}
+.foot{border-top:1px solid var(--rule);padding:16px 0 40px;color:var(--ink2);font-size:13px}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media (max-width:860px){.grid2,.grid2e,.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{height:320px}.row{grid-template-columns:minmax(6em,8em) minmax(0,1fr) auto}.inp{grid-template-columns:minmax(0,1fr) 6em 6em}}
+@media (prefers-reduced-motion:no-preference){.bar i,.seg i{transition:width .4s ease}}

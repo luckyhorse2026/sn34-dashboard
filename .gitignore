@@ -1,0 +1,8 @@
+node_modules/
+app/dist/
+app/public/data/
+raw/
+ours.json
+__pycache__/
+*.pyc
+.DS_Store
